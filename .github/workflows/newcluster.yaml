@@ -12,9 +12,9 @@ jobs:
     uses: Azure/AKS-Construction/.github/workflows/AKSC_Deploy.yml@0.10.7
     with:
       templateVersion: 0.10.7
-      rg: mi-rg3
-      resourceName: votingapp
-      templateParams: resourceName=votingapp managedNodeResourceGroup=mi-rg3-node agentCount=1 JustUseSystemPool=true osDiskType=Managed osDiskSizeGB=32 custom_vnet=true CreateNetworkSecurityGroups=true registries_sku=Basic acrPushRolePrincipalId=_USER_OBJECT_ID_ automationAccountScheduledStartStop=Weekday
+      rg: kube-group
+      resourceName: app-vote-one
+      templateParams: resourceName=app-vote-one managedNodeResourceGroup=kube-group-mgt kubernetesVersion=1.31 agentCount=1 upgradeChannel=stable JustUseSystemPool=true agentCountMax=20 custom_vnet=true CreateNetworkSecurityGroups=true registries_sku=Basic acrPushRolePrincipalId=_USER_OBJECT_ID_ omsagent=true retentionInDays=30 ingressApplicationGateway=true appGWcount=0 appGWsku=WAF_v2 appGWmaxCount=10 automationAccountScheduledStartStop=Weekday
     secrets:
       AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
