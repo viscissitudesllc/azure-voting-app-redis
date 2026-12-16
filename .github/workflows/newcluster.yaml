@@ -25,7 +25,7 @@ jobs:
       templateVersion: 0.10.7
       rg: kube-group
       resourceName: app-vote-one
-      templateParams: resourceName=app-vote-one managedNodeResourceGroup=kube-group-mgt kubernetesVersion=1.37.2 agentCount=1 upgradeChannel=stable JustUseSystemPool=true agentCountMax=20 custom_vnet=true CreateNetworkSecurityGroups=true registries_sku=Basic acrPushRolePrincipalId=_USER_OBJECT_ID_ omsagent=true retentionInDays=30 ingressApplicationGateway=true appGWcount=0 appGWsku=Standard_v2 appGWmaxCount=10 automationAccountScheduledStartStop=Weekday
+      templateParams: resourceName=app-vote-one managedNodeResourceGroup=kube-group-mgt kubernetesVersion=1.37.2 agentCount=1 agentVMSize=Standard_D2ds_v6 upgradeChannel=stable JustUseSystemPool=true agentCountMax=2 custom_vnet=true registries_sku=Basic acrPushRolePrincipalId=_USER_OBJECT_ID_ omsagent=true retentionInDays=30 ingressApplicationGateway=true appGWcount=0 appGWsku=Standard_v2 appGWmaxCount=10 automationAccountScheduledStartStop=Weekday
       AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
       AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
